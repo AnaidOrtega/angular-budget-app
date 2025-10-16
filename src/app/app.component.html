@@ -1,0 +1,9 @@
+<div>
+  <app-header />
+  <div class="container my-4 d-flex flex-column gap-4">
+    <app-budget-display />
+    <app-form />
+    <app-budget-list [concepts]="incomes" />
+    <app-budget-list [type]="'outcome'" [concepts]="outcomes" />
+  </div>
+</div>

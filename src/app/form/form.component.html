@@ -1,0 +1,45 @@
+<form class="d-flex gap-3 align-items-center" (submit)="saveConcept($event)">
+  <div class="dropdown">
+    <button
+      [ngClass]="theme.dropdownClass"
+      type="button"
+      data-bs-toggle="dropdown"
+      aria-expanded="false"
+    >
+      {{ type | titlecase }}
+    </button>
+    <ul class="dropdown-menu">
+      <li>
+        <button
+          class="dropdown-item"
+          type="button"
+          (click)="setType('outcome')"
+        >
+          Outcome
+        </button>
+      </li>
+      <li>
+        <button class="dropdown-item" type="button" (click)="setType('income')">
+          Income
+        </button>
+      </li>
+    </ul>
+  </div>
+  <input
+    type="text"
+    name="description"
+    [(ngModel)]="description"
+    placeholder="Description"
+    [ngClass]="theme.inputClass"
+  />
+  <input
+    type="number"
+    name="amount"
+    placeholder="Price"
+    [(ngModel)]="amount"
+    [ngClass]="theme.inputClass"
+  />
+  <button [ngClass]="theme.buttonClass" type="submit">
+    <i [ngClass]="theme.inconClass" aria-hidden="true"></i>
+  </button>
+</form>

@@ -1,0 +1,21 @@
+<div class="card p-3 border border-info-subtle">
+  <div class="card-body text-center">
+    <h3 class="card-title">{{ title }}</h3>
+    <h1 class="text-warning">{{ budget | currency : "MXN" }}</h1>
+    <div class="d-flex align-items-center justify-content-around">
+      <div class="d-flex flex-column gap-2">
+        <h5 class="text-info">Ingresos</h5>
+        <p class="text-success">{{ totalIncome | currency : "MXN" }}</p>
+      </div>
+      <div class="d-flex flex-column gap-2">
+        <h5 class="text-info">Egresos</h5>
+        <div class="d-flex align-items-center gap-4">
+          <p class="text-danger">{{ -totalOutcome | currency : "MXN" }}</p>
+          <span class="badge text-bg-danger">{{
+            totalOutcomePercentage | percent
+          }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
